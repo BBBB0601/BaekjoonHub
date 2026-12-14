@@ -28,6 +28,7 @@ int main(void) {
 
         if(N >= 48) {
           printf("0\n");
+          free(mbti);
           continue;
         }
         
