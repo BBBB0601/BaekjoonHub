@@ -1,30 +1,26 @@
 #include <iostream>
 #include <vector>
+#include <string>
 
 using namespace std;
 
 vector<string> sorted;
 
-bool compareTo(string &a, string &b) {
+bool compareTo(const string &a, const string &b) {
     // 길이 비교
     if(a.size() < b.size())         return true;
     else if(a.size() > b.size())    return false;
 
     int sumA = 0, sumB = 0;
-    for(const char &x : a)  if(x >= 48 && x <= 57)  sumA += x - 48;
-    for(const char &x : b)  if(x >= 48 && x <= 57)  sumB += x - 48;
+    for(const char &x : a)  if(x >= '0' && x <= '9')  sumA += x - '0';
+    for(const char &x : b)  if(x >= '0' && x <= '9')  sumB += x - '0';
 
     // 자리수 합 비교
     if(sumA < sumB)         return true;
     else if(sumA > sumB)    return false;
 
     // 사전순 비교
-    for(size_t i = 0; i < a.size(); i++) {
-        if(a[i] < b[i])         return true;
-        else if(a[i] > b[i])    return false;
-    }
-
-    return false;
+    return a < b;
 }
 
 void merge(vector<string> &list, int left, int mid, int right) {
