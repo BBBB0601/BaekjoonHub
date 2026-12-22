@@ -19,30 +19,17 @@ int main(void) {
     int pre = 0;
     while(!line.empty()) {
         
-        if(line.front() == pre + 1) {
-            pre++;
-            line.pop();
-        } else {
+        int curr = line.front();
+        line.pop();
 
-            while(!onebyone.empty()) {
+        if(curr == pre + 1)     pre++;
+        else                    onebyone.push(curr);
 
-                if(onebyone.top() == pre + 1) {
-                    pre++;
-                    onebyone.pop();
-                } else break;
-
-            }
-
-            onebyone.push(line.front());    line.pop();
-        }
-
-    }
-
-    while(!onebyone.empty()) {
-        if(onebyone.top() == pre + 1) {
+        while(!onebyone.empty() && onebyone.top() == pre + 1) {
             pre++;
             onebyone.pop();
-        } else break;
+        }
+
     }
 
     if(onebyone.empty())    cout << "Nice";
