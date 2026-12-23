@@ -24,6 +24,7 @@ int main(void) {
         cout << dq.front().first << " ";
         mv = !dq.empty() ? dq.front().second : 0;
         dq.pop_front();
+        if (dq.empty()) break;
         if(mv < 0) {
             for(int j = 0; j < -mv; j++) {
                 dq.push_front(dq.back());
