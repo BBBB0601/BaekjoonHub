@@ -1,9 +1,15 @@
 #include <iostream>
 #include <algorithm>
 #include <vector>
-#include <utility>
 
 using namespace std;
+
+struct Score {
+    string name;
+    int kor;
+    int eng;
+    int math;
+};
 
 int main(void) {
 
@@ -13,25 +19,23 @@ int main(void) {
     int n;
     cin >> n;
 
-    vector<pair<string, vector<int>>> score(n);
+    vector<Score> sc(n);
 
-    int tmp;
-    for(int i = 0; i < n; i++) {
-        cin >> score[i].first;
-        for(int j = 0; j < 3; j++) {
-            cin >> tmp;
-            score[i].second.push_back(tmp);
-        }
+    for(Score &x : sc) {
+        cin >> x.name;
+        cin >> x.kor;
+        cin >> x.eng;
+        cin >> x.math;
     }
 
-    sort(score.begin(), score.end(), [](const pair<string, vector<int>> &a, const pair<string, vector<int>> &b) {
-        if(a.second[0] != b.second[0])  return a.second[0] > b.second[0];
-        if(a.second[1] != b.second[1])  return a.second[1] < b.second[1];
-        if(a.second[2] != b.second[2])  return a.second[2] > b.second[2];
-        return a.first < b.first;
+    sort(sc.begin(), sc.end(), [](const Score &a, const Score &b) {
+        if(a.kor != b.kor)      return a.kor > b.kor;
+        if(a.eng != b.eng)      return a.eng < b.eng;
+        if(a.math != b.math)    return a.math > b.math;
+        return a.name < b.name;
     });
 
-    for(int i = 0; i < n; i++)  cout << score[i].first << "\n";
+    for(const Score& x : sc)    cout << x.name << "\n";
 
     return 0;
 }
