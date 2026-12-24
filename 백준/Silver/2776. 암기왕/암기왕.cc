@@ -25,15 +25,13 @@ int main(void) {
         vector<int> note2(m);
         for(int i = 0; i < m; i++)  cin >> note2[i];
 
-        sort(note1.begin(), note1.end(), [](const int &a, const int &b) {
-            return a < b;
-        });
+        sort(note1.begin(), note1.end());
 
         for(int i = 0; i < m; i++) {
             auto it = lower_bound(note1.begin(), note1.end(), note2[i]);
             
-            if(it == note1.end() || note2[i] != *it)   cout << "0\n";
-            else                                       cout << "1\n";
+            if(it == note1.end() || note2[i] != *it)     cout << "0\n";
+            else                                         cout << "1\n";
         }
     }
 
