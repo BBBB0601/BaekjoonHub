@@ -19,12 +19,12 @@ void sequence(int num, int max) {
     }
 
     for(int i = 1; i <= num; i++) {
-        if(visited[i])  continue;
+        if(visited[i - 1])  continue;
         arr.push_back(i);
-        visited[i] = true;
+        visited[i - 1] = true;
         sequence(num, max);
         arr.pop_back();
-        visited[i] = false;
+        visited[i - 1] = false;
     }
 
 }
