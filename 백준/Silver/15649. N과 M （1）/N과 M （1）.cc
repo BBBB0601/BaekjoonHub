@@ -37,7 +37,7 @@ int main(void) {
     int n, m;
     cin >> n >> m;
 
-    visited.assign(m, false);
+    visited.assign(n, false);
 
     sequence(n, m);
 
